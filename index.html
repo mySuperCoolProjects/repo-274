@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>274</title>
+    <meta name="google" content="notranslate" />
+    <link rel="shortcut icon" href="assets/favicon.png" type="image/x-icon" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <svg class="sr-only">
+      <filter
+        id="electric"
+        x="-10%"
+        y="-10%"
+        width="120%"
+        height="120%"
+        filterRes="300 300"
+      >
+        <feTurbulence
+          type="turbulence"
+          baseFrequency="0.03"
+          numOctaves="5"
+          result="x1"
+          seed="10"
+        />
+        <!-- offset one over the other -->
+        <feOffset in="x1" dx="0" dy="0" result="o1"></feOffset>
+        <feOffset in="x1" dx="0" dy="0" result="o2"></feOffset>
+        <feComposite in="o1" in2="o2" result="combined" />
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="combined"
+          scale="30"
+          xChannelSelector="R"
+          yChannelSelector="B"
+        />
+      </filter>
+    </svg>
+    <article>
+      <div class="border"></div>
+    </article>
+  </body>
+</html>
